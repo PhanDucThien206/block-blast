@@ -1,0 +1,80 @@
+/* Cấu trúc bảng */
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 70px); /* Cập nhật kích thước ô */
+    grid-template-rows: repeat(10, 70px);    /* Cập nhật kích thước ô */
+    gap: 4px;
+    margin-top: 20px;
+    border: 5px solid #ccc;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  
+  /* Ô của bảng */
+  .cell {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    background-color: #f4f4f4;
+    position: relative;
+    transition: background-color 0.3s;
+  }
+  
+  .cell.occupied {
+    background-color: #ff6f61; /* Màu nền khi ô bị chiếm */
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); /* Đổ bóng cho các ô đã chiếm */
+  }
+  
+  /* Các khối (pieces) */
+  .piece {
+    display: grid;
+    gap: 4px;
+    margin: 5px;
+    padding: 5px;
+    background-color: transparent;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    cursor: grab;
+  }
+  
+  /* Các block trong các khối */
+  .block {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    background-color: #ffcc00; /* Màu vàng cho các khối */
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.3s;
+  }
+  
+  /* Hiệu ứng khi kéo khối */
+  .block:hover {
+    background-color: #f39c12;
+    transform: scale(1.1);
+  }
+  
+  /* Khối khi đang kéo */
+  .dragging {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+  
+  /* Nút reload */
+  #reload-pieces {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  #reload-pieces:hover {
+    background-color: #2980b9;
+  }
+  
